@@ -1,0 +1,4 @@
+interface:
+  display_name: "推理 Infra 调优"
+  short_description: "评估推理瓶颈与收益，跨平台寻找可迁移方案，用可信评测优化真实业务"
+  default_prompt: "使用 $inference-tuning 结合当前业务和预算，找出最值得投入的优化方向，并在授权范围内完成验证和交付。"
