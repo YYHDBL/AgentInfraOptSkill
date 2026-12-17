@@ -19,24 +19,21 @@ ln -s "$PWD/skills/inference-tuning" "$HOME/.agents/skills/inference-tuning"
 
 ## 设计
 
+业务目标决定验收标准。开放式调优默认先排查通用浪费，再主动探索模型与硬件的优化空间，最后针对业务特征调参。已有证据或任务边界支持跳层时，说明暂缓依据和回查条件。
+
 ```mermaid
 flowchart TD
-  A[业务目标与预算] --> B[工程判断]
-  B --> C[通用性能浪费]
-  B --> D[模型与硬件协同]
-  B --> E[业务场景配置]
-  F[上游研究与迁移] --> B
-  G[历史经验和反例] --> B
-  C --> H[按成本选择验证方式]
-  D --> H
-  E --> H
-  H --> B
-  H --> I[交付与交接]
+  A[明确业务目标和预算，保留可比基线] --> B[第一层 · 排查通用性能浪费]
+  B --> C[第二层 · 探索模型与硬件协同]
+  C --> D[第三层 · 结合业务特征优化]
+  D --> E[分别验证基础性能和业务达标容量]
+  E -->|收益依赖场景或触发回查条件| B
+  E -->|达到交付条件| F[交付结果与未验证项]
 ```
 
 [工程决策](skills/inference-tuning/references/decisions.md) · [跨平台研究](skills/inference-tuning/references/research.md) · [公平评测](skills/inference-tuning/references/evaluation.md) · [经验案例](skills/inference-tuning/references/cases.md) · [交接模板](skills/inference-tuning/assets/ledger.md)
 
-只读取当前问题需要的分支。低风险探索可以联合调参，正式比较要对齐目标和条件。快筛不代替业务验收，经验允许修正。框架与设备细节在使用时按版本核实。
+各层可以复用已有证据，按问题选择验证成本。低风险探索可以联合调参，正式比较要对齐目标和条件。框架与设备细节在使用时按版本核实。
 
 ## 配套工具与验证
 
